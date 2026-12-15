@@ -173,6 +173,13 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:var(--line
 .flight text{font:600 12px Barlow,sans-serif;fill:var(--mute)}.flight .hit text{fill:var(--acc)}
 .flight circle{fill:var(--bp2);stroke:var(--mute);stroke-width:2}.flight .hit circle{fill:var(--acc);stroke:var(--acc)}
 .dnow{min-height:4.6em}
+.dlead{margin:0;color:var(--line);font-size:17px;line-height:1.45;max-width:44ch}
+.dwhat{border:1.5px solid var(--rule);background:rgba(8,38,70,.55);padding:10px 14px}
+.dwhat h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.dwhat ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:15px;line-height:1.35;color:var(--mute)}
+.dwhat b{color:var(--line);font-weight:600}
+@media(min-width:861px) and (max-height:780px){.dlead{font-size:15px}.dwhat ul{font-size:14px;gap:3px}#dawn .dnow{display:none}}
+@media(max-width:860px){.dlead{font-size:14px}.dwhat{padding:6px 10px}.dwhat h3{display:none}.dwhat ul{font-size:13px;gap:2px}}
 .dv .shot{position:absolute;opacity:0;transition:opacity .6s ease;will-change:transform}
 .dv .shot.on{opacity:1}
 .dv .shot img{display:block;width:100%;height:100%;border:1.5px solid var(--rule)}
@@ -304,7 +311,9 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:var(--line
  <div class="pin">
   <div class="side">
    <div class="shead"><h2>DAWN</h2><span>Model rocket flight computer</span></div>
-   <ul class="pts"><li>Tracking, telemetry and staging for model rockets</li><li>Three boards, from through-hole breakouts to custom surface mount</li></ul>
+   <p class="dlead">A flight computer that rides inside a model rocket. It tracks the rocket, reports back to the ground in real time, and fires the staging charges.</p>
+   <div class="dwhat"><h3>What it does</h3><ul><li><b>Tracks</b> the rocket with GPS, so it can be found after landing</li><li><b>Measures</b> altitude with a barometer and motion with an IMU</li><li><b>Sends</b> live telemetry to a ground station over a LoRa radio</li><li><b>Fires</b> staging events through an arm input and four pyro channels</li></ul></div>
+   <ul class="pts"><li>Three boards, from through-hole breakouts to custom surface mount</li></ul>
    <svg class="flight" viewBox="0 0 320 96" aria-hidden="true">
     <path id="fpath" d="M14 86 C 90 84, 170 70, 230 34 S 300 6, 308 8" fill="none" stroke="rgba(217,236,255,.35)" stroke-width="2" stroke-dasharray="4 5"/>
     <path id="fdone" d="M14 86 C 90 84, 170 70, 230 34 S 300 6, 308 8" fill="none" stroke="#ff7a1a" stroke-width="2.5"/>
