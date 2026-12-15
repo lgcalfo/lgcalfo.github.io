@@ -204,7 +204,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:var(--line
 </head>
 <body>
 <div id="splash" role="status" aria-live="polite"><div><div class="ring" aria-hidden="true"></div><p class="kicker">Engineering portfolio</p><b>Lincoln Calfo</b><span id="sl">Loading the 3D model of Project ROAR</span><div class="bar"><i id="sb"></i></div><small>1,583 parts, just a moment</small></div></div>
-<script>document.documentElement.classList.add('loading');window.__splashDone=function(){var s=document.getElementById('splash');if(!s||s.classList.contains('done'))return;s.classList.add('done');document.documentElement.classList.remove('loading')};setTimeout(window.__splashDone,20000)</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('loading');window.__toStart=function(){var h=location.hash&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView();else window.scrollTo(0,0)};window.__splashDone=function(){var s=document.getElementById('splash');if(!s||s.classList.contains('done'))return;document.documentElement.classList.remove('loading');var r=document.documentElement,b=r.style.scrollBehavior;r.style.scrollBehavior='auto';window.__toStart();r.style.scrollBehavior=b;s.classList.add('done')};setTimeout(window.__splashDone,20000)</script>
 <nav><div class="wrap"><b>Lincoln Calfo</b><a href="#work">Experience</a><a href="#lift" class="o">Lift plans</a><a href="#roar" class="o">Project ROAR</a><a href="#robots" class="o">Robotics</a><a href="#builds" class="o">Undervolt</a><a href="#dawn" class="o">DAWN</a><a href="#lead">Leadership</a><a href="#skills" class="o">Skills</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero">
