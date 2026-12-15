@@ -43,6 +43,15 @@ canvas:active{cursor:grabbing}
 .load{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--mute)}
 .load div{width:min(300px,70%);text-align:center}
 .bar{height:3px;background:rgba(217,236,255,.2);margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse at 50% 45%,#15497f 0%,var(--bp) 55%,var(--bp2) 100%);transition:opacity .7s ease,visibility .7s}
+#splash.done{opacity:0;visibility:hidden}
+#splash>div{width:min(420px,84vw)}
+#splash b{display:block;font:700 clamp(40px,8vw,64px)/1.05 'Barlow Condensed',Barlow,sans-serif;margin:6px 0 18px}
+#splash span{color:var(--mute)}#splash small{display:block;margin-top:10px;color:var(--mute);opacity:.75}
+#splash .bar{margin-top:14px}#splash .bar i{transition:width .25s ease}
+#splash .ring{width:46px;height:46px;margin:0 auto 18px;border:2px solid var(--rule);border-top-color:var(--acc);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+html.loading{overflow:hidden}
 .sheet{position:absolute;right:16px;bottom:16px;border:1.5px solid var(--line);font:500 13px Barlow,sans-serif;display:grid;grid-template-columns:auto auto;background:rgba(10,47,87,.8);pointer-events:none}
 .sheet div{padding:6px 12px;border:.5px solid rgba(217,236,255,.5)}
 .sheet b{display:block;font:700 17px "Barlow Condensed",sans-serif}
@@ -171,7 +180,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:var(--line
 /* line the hero and scroll panels up with the content column of the bands */
 @media(min-width:861px){.hero{grid-template-columns:minmax(0,calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px) + clamp(340px,34vw,500px))) minmax(0,1fr)}.intro{padding-right:24px}.intro,.side{padding-left:calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px))}.side{padding-right:12px}.pin{grid-template-columns:minmax(0,calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px) + clamp(300px,29vw,420px))) minmax(0,1fr)}}
 @media(max-width:860px){.bins figure{width:26vw}.bins{right:8px;bottom:8px;gap:6px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro>*,.cue span{animation:none}.js .rv,.js .ap i,.js .head.rv h2::after{opacity:1;transform:none;transition:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#splash .ring{animation:none}.intro>*,.cue span{animation:none}.js .rv,.js .ap i,.js .head.rv h2::after{opacity:1;transform:none;transition:none}*{transition:none!important}}
 
 @media(min-width:861px) and (max-height:940px){.side{gap:10px;padding-top:14px;padding-bottom:14px}.side .pts{display:none}.steps li{padding:5px 12px}.rd div{padding:6px 12px}.rd b{font-size:23px}}
 @media(min-width:861px) and (max-height:780px){.steps li:not(.on){display:none}.side h2{font-size:clamp(26px,3vw,38px)}}
@@ -185,6 +194,8 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:var(--line
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-live="polite"><div><div class="ring" aria-hidden="true"></div><p class="kicker">Engineering portfolio</p><b>Lincoln Calfo</b><span id="sl">Loading the 3D model of Project ROAR</span><div class="bar"><i id="sb"></i></div><small>1,583 parts, just a moment</small></div></div>
+<script>document.documentElement.classList.add('loading');window.__splashDone=function(){var s=document.getElementById('splash');if(!s||s.classList.contains('done'))return;s.classList.add('done');document.documentElement.classList.remove('loading')};setTimeout(window.__splashDone,20000)</script>
 <nav><div class="wrap"><b>Lincoln Calfo</b><a href="#work">Experience</a><a href="#lift" class="o">Lift plans</a><a href="#roar" class="o">Project ROAR</a><a href="#robots" class="o">Robotics</a><a href="#builds" class="o">Undervolt</a><a href="#dawn" class="o">DAWN</a><a href="#lead">Leadership</a><a href="#skills" class="o">Skills</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero">

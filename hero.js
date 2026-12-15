@@ -39,6 +39,7 @@ const onModel=g=>{
   // the shooter hood's guide rods poke out past the robot in this export: keep them in the part count, but don't draw them
   g.scene.traverse(o=>{if(o.isMesh){let n=o;while(n&&!/^Upper_Rod/.test(n.name||''))n=n.parent;if(n)o.geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([],3))}});
   $('lt').textContent='Drafting linework';
+  {const sl=$('sl');if(sl)sl.textContent='Drafting the linework'}
   model=g.scene;assoc=g.parser.associations;jn=g.parser.json.nodes||[];
   try{const sc=model.clone(true);window.__roar={scene:sc,names:(model.children[0]||model).children.map(c=>nameOf(c))};window.dispatchEvent(new Event('roar-ready'))}catch(e){}
   model.rotation.x=-Math.PI/2;
@@ -54,15 +55,16 @@ const onModel=g=>{
     for(;i<end;i++){const m=meshes[i];let eg=cache.get(m.geometry.uuid);
       if(!eg){eg=new THREE.EdgesGeometry(m.geometry,28);cache.set(m.geometry.uuid,eg)}
       const l=new THREE.LineSegments(eg,lineMat);l.raycast=()=>{};m.add(l);lines.push(l)}
-    $('lb').style.width=(80+20*i/meshes.length)+'%';
+    prog(80+20*i/meshes.length);
     if(i<meshes.length)setTimeout(step,0);else ready()};
   step();
 };
-const onErr=()=>{$('lt').textContent='The 3D model could not load.'};
+const onErr=()=>{$('lt').textContent='The 3D model could not load.';window.__splashDone&&window.__splashDone()};
+function prog(p){$('lb').style.width=p+'%';const sb=$('sb');if(sb)sb.style.width=p+'%'}
 (async()=>{try{
   const r=await fetch('roar.json');if(!r.ok)throw 0;
   const total=+r.headers.get('content-length')||TOTAL,rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('lb').style.width=Math.min(80,80*got/total)+'%'}
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;prog(Math.min(80,80*got/total))}
   const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
   const json=JSON.parse(new TextDecoder().decode(all));
   const b64=json.buffers[0].uri.split(',')[1];delete json.buffers[0].uri;
@@ -96,7 +98,8 @@ function ready(){$('load').style.display='none';
   const r=Math.max(size.x,size.y,size.z);
   cam.position.set(r*1.8,r*1.1,r*2.0);ctl.target.set(0,size.y*.42,0);
   const grid=new THREE.GridHelper(r*3,30,0x6f9fd0,0x3f6f9f);grid.material.transparent=true;grid.material.opacity=.35;root.add(grid);
-  scan.scale.setScalar(r*.8);paint();startReveal()}
+  scan.scale.setScalar(r*.8);paint();startReveal();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>window.__splashDone&&window.__splashDone()))}
 function startReveal(){if(!model)return;if(reduce)return;revealing=true;t0=performance.now()}
 $('mode').onclick=()=>{mode=mode==='bp'?'solid':'bp';$('mode').ariaPressed=String(mode==='bp');paint()};
 $('replay').onclick=()=>startReveal();
