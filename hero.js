@@ -85,7 +85,6 @@ function setupExplode(asm){
       ch.userData.base=ch.position.clone();ch.userData.d=b.sub(a);ch.userData.lv=d;visit(ch,d+1)}};
   visit(asm,1);
   subs=asm.children.filter(s=>s.children.length).map(s=>nameOf(s)).filter(Boolean);
-  if(subs.length)$('subs').innerHTML=subs.map(s=>'<span></span>').join(''),[...$('subs').children].forEach((el,k)=>el.textContent=subs[k]);
   let total=0;asm.traverse(o=>{if(o.isMesh)total++});
   const f=document.createElement('div');f.innerHTML='<b></b><span>parts in Project ROAR</span>';f.firstChild.textContent=total;$('figs').appendChild(f);
 }

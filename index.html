@@ -109,7 +109,16 @@ footer{padding:24px 0;color:var(--mute);font-size:14px}
 .roarg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);align-items:stretch}
 .roarph{margin:0;border:1.5px solid var(--rule);background:var(--bp2);display:flex;flex-direction:column;overflow:hidden}
 .roarph img{display:block;width:100%;flex:1;min-height:0;max-height:520px;aspect-ratio:3/4;object-fit:cover;object-position:50% 60%}
-.roart{display:grid;gap:32px;align-content:start}
+.roart{display:flex;flex-direction:column}
+.rvw{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.rvh h3{margin:0}.rvh span{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.chips .chip{display:inline-flex;align-items:baseline;gap:8px;border:1.5px solid var(--rule);background:transparent;color:var(--line);padding:7px 12px;border-radius:3px;font:500 16px Barlow,sans-serif;cursor:pointer;min-height:40px;transition:border-color .2s,background .2s}
+.chips .chip small{font-size:13px;color:var(--mute)}.chips .chip span{border:0;padding:0;border-radius:0}
+.chips .chip:hover{border-color:var(--line)}
+.chips .chip[aria-pressed="true"]{border-color:var(--acc);background:rgba(255,122,26,.16)}
+.rview{flex:1;min-height:clamp(340px,42vw,520px);border:1.5px solid var(--rule);background:radial-gradient(ellipse at 50% 45%,#15497f 0%,var(--bp) 60%,var(--bp2) 100%)}
+.rview canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab}
+#roar .rd b.sm{font-size:22px}
 .gal figcaption,.roarph figcaption{padding:10px 14px;font-size:15px;color:var(--mute)}
 .roarph figcaption b{display:block;color:var(--line);font-weight:600}
 .gal figure,.card,.roarph{transition:translate .35s ease,border-color .35s ease}
@@ -256,23 +265,14 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:var(--line
  <div class="head"><h2>Project ROAR</h2><span>Featured CAD project</span><ul class="pts"><li>Outreach robot designed in Onshape</li><li>1,583 parts in the assembly, across five subsystems</li><li>Built in the shop: the photo is the real robot</li></ul></div>
  <div class="roarg">
   <figure class="roarph"><img src="img/roar-built.jpg" width="1050" height="1400" alt="Project ROAR built: the outreach robot in the shop, three-roller intake out front" loading="lazy"><figcaption><b>ROAR, built</b><span>Three-roller intake out front</span></figcaption></figure>
-  <div class="roart"><div><h3>Subsystems</h3><div class="chips" id="subs" style="margin-top:14px"><span>Shooter</span><span>Centering mechanism</span><span>Indexer</span><span>Intake</span><span>Drivetrain</span></div></div>
-</div>
+  <div class="roart"><div class="rvw">
+   <div class="rvh"><h3>ROAR, assembled</h3><span>Drag to rotate. Pick a subsystem to isolate it.</span></div>
+   <div class="chips" id="subs" role="group" aria-label="Subsystems"></div>
+   <div class="cv rview" id="rsc"><div class="ld" id="rs-load">Loading the model</div></div>
+   <div class="rd"><div><span>Showing</span><b class="sm" id="rs-s">Full assembly</b></div><div><span>Parts</span><b><i id="rs-n">0</i> of <i id="rs-tot">1,583</i></b></div></div>
+  </div></div>
  </div>
 </div></section>
-
-<section class="scrolly" id="roarstory" aria-label="Project ROAR assembled one subsystem at a time">
- <div class="pin">
-  <div class="side">
-   <div class="shead"><h2>ROAR, assembled</h2><span>The CAD, by subsystem</span></div>
-   <ul class="pts"><li>Every part shown is from the Onshape assembly</li><li>Subsystem names and part counts come straight from the CAD</li></ul>
-   <ol class="steps" id="rsteps"></ol>
-   <div class="rd"><div><span>Now placing</span><b class="sm" id="rs-s">Drivetrain</b></div><div><span>Parts placed</span><b><i id="rs-n">0</i> of <i id="rs-tot">1,583</i></b></div></div>
-   <div class="pbar"><i id="rsbar"></i></div>
-  </div>
-  <div class="cv" id="rsc"><div class="ld" id="rs-load">Loading the model</div><img class="real" id="rs-real" src="img/roar-built.jpg" alt="The real Project ROAR robot in the shop" loading="lazy"><div class="realcap" id="rs-cap">The real ROAR</div></div>
- </div>
-</section>
 
 <section class="band" id="robots"><div class="wrap">
  <div class="head"><h2>FRC Team 2704</h2><span>Design lead · Driver 2</span><ul class="pts"><li>CAD of a major mechanism on the 2026 robot</li><li>Design lead and Driver 2</li><li>Competed at the 2026 World Championship</li><li>2026 IMPACT award; mentored 10+ members</li></ul></div>
@@ -365,7 +365,7 @@ $('aps').innerHTML='<p style="color:var(--mute);font-size:15px">AP exam scores</
 </script>
 <script type="module" src="hero.js"></script>
 <script type="module" src="lift3.js"></script>
-<script type="module" src="story.js"></script>
+<script type="module" src="roarview.js"></script>
 <script type="module" src="uv3.js"></script>
 <script type="module" src="boiler.js"></script>
 <script type="module" src="dawn.js"></script>
