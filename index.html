@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lincoln Calfo portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio in a dark blue blueprint style with a rotating 3D robot model as its centerpiece. Visitors scroll through 3D scenes that build a detailed mobile crane lift, a crane set up between buildings that settles onto its lift plan drawing, a robot assembled subsystem by subsystem, a small combat robot built from its real CAD parts, and three rocket flight computer boards, each fading into real photos, plus jobsite and robotics photos, leadership, skills and contact links. It resembles a CAD viewer turned into a resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bp:#0e3d6e;--bp2:#0a2f57;--bp3:#082646;--line:#e4f1ff;--mute:#a9c8e8;--acc:#ff7a1a;--grid:rgba(217,236,255,.07);--grid2:rgba(217,236,255,.15);--rule:rgba(217,236,255,.3)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bp2);color:var(--line);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,76px);letter-spacing:.01em}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:var(--line)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(8,38,70,.92);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px;overflow-x:auto}
+nav b{font:700 20px "Barlow Condensed",sans-serif;flex:none;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-weight:500;flex:none;padding:12px 0}
+nav a:hover{color:var(--line)}
+.hero{position:relative;background:radial-gradient(ellipse at 70% 40%,#15497f 0%,var(--bp) 55%,var(--bp2) 100%);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(88vh,820px);border-bottom:1.5px solid var(--rule)}
+.intro{padding:clamp(32px,6vw,80px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative;z-index:1}
+.kicker{color:var(--acc);font-weight:600}
+.intro .lede{font-size:19px;color:var(--mute);max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:4px;text-decoration:none;font:600 16px Barlow,sans-serif;color:var(--line);background:transparent;cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#1a0d00}
+.btn:hover{background:rgba(217,236,255,.1)}.btn.p:hover{background:#ff8f3d}
+.stage{position:relative;min-height:440px}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.load{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--mute)}
+.load div{width:min(300px,70%);text-align:center}
+.bar{height:3px;background:rgba(217,236,255,.2);margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.sheet{position:absolute;right:16px;bottom:16px;border:1.5px solid var(--line);font:500 13px Barlow,sans-serif;display:grid;grid-template-columns:auto auto;background:rgba(10,47,87,.8);pointer-events:none}
+.sheet div{padding:6px 12px;border:.5px solid rgba(217,236,255,.5)}
+.sheet b{display:block;font:700 17px "Barlow Condensed",sans-serif}
+.tools{position:absolute;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px}
+.tools .btn{background:rgba(10,47,87,.8);font-size:15px}
+.tools .btn[aria-pressed=true]{background:var(--line);color:var(--bp2)}
+.tag{position:absolute;pointer-events:none;background:var(--line);color:var(--bp2);padding:8px 12px;border-radius:3px;font-size:14px;max-width:260px;transform:translate(14px,-50%);display:none;z-index:2}
+.tag b{display:block}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-bottom:1.5px solid var(--rule);background:var(--bp3)}
+.figs div{padding:22px max(2vw,16px);border-right:1px solid var(--rule)}
+.figs b{display:block;font:700 clamp(34px,4vw,48px)/1 "Barlow Condensed",sans-serif}
+.figs b.a{color:var(--acc)}
+.figs span{color:var(--mute);font-size:15px}
+section.band{padding:clamp(48px,7vw,96px) 0;border-bottom:1.5px solid var(--rule)}
+.band.alt{background:var(--bp3)}
+.head{display:flex;gap:14px;align-items:baseline;margin-bottom:28px;flex-wrap:wrap}
+.head span{color:var(--acc);font:600 16px "Barlow Condensed",sans-serif}
+.head .pts{color:var(--mute);flex-basis:100%;max-width:70ch;display:flex;flex-wrap:wrap;gap:6px 28px;padding-left:1.1em}
+.pts li{margin:0}
+.contact .pts{color:var(--mute);display:grid;gap:4px}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 48px;border:1.5px solid var(--rule);padding:clamp(20px,3vw,36px);background:rgba(8,38,70,.5)}
+.job .meta{color:var(--mute)}
+.job .meta b{display:block;color:var(--line);font:700 30px "Barlow Condensed",sans-serif;line-height:1.1;margin-bottom:6px}
+ul{margin:0;padding-left:1.1em}
+li{margin:0 0 8px}
+li::marker{color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0;border:1.5px solid var(--rule)}
+.card{padding:24px 26px;border:.5px solid var(--rule)}
+.card .when{color:var(--mute);font-size:15px;margin:4px 0 12px}
+.card .role{color:var(--acc);font-weight:600}
+.card ul{font-size:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--rule);padding:6px 12px;border-radius:3px;font-weight:500}
+.chips span.k{border-color:var(--acc)}
+.aps{display:grid;gap:8px;margin-top:16px}
+.ap{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2em;gap:12px;align-items:center;font-size:16px}
+.ap i{display:block;height:10px;background:var(--line);opacity:.85}
+.ap i.f{background:var(--acc);opacity:1}
+.ap b{text-align:right}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contact .cta{justify-content:flex-end}
+footer{padding:24px 0;color:var(--mute);font-size:14px}
+.gal{position:relative;margin-top:28px}
+.gal .row{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--rule) transparent}
+.gal figure{margin:0;flex:none;scroll-snap-align:start;border:1.5px solid var(--rule);background:var(--bp3)}
+.gal img,.gal video{display:block;height:min(440px,62vh);width:auto;max-width:82vw;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:15px;color:var(--mute);max-width:0;min-width:100%}
+.gal figcaption b{display:block;color:var(--line);font-weight:600}
+.gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.gnav .btn{min-height:40px;padding:0 14px}
+.sub{margin-top:clamp(40px,5vw,64px)}
+.sub h3{display:flex;gap:12px;align-items:baseline}.sub h3 small{font:600 16px "Barlow Condensed",sans-serif;color:var(--acc)}
+
+.roarg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);align-items:stretch}
+.roarph{margin:0;border:1.5px solid var(--rule);background:var(--bp2);display:flex;flex-direction:column;overflow:hidden}
+.roarph img{display:block;width:100%;flex:1;min-height:0;max-height:520px;aspect-ratio:3/4;object-fit:cover;object-position:50% 60%}
+.roart{display:grid;gap:32px;align-content:start}
+.gal figcaption,.roarph figcaption{padding:10px 14px;font-size:15px;color:var(--mute)}
+.roarph figcaption b{display:block;color:var(--line);font-weight:600}
+.gal figure,.card,.roarph{transition:translate .35s ease,border-color .35s ease}
+.gal figure:hover,.card:hover,.roarph:hover{translate:0 -4px;border-color:var(--acc)}
+.gal figure img,.roarph img{transition:transform .6s ease}
+.gal figure:hover img,.roarph:hover img{transform:scale(1.04)}
+.gal figure{overflow:hidden}
+nav a{position:relative}nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:var(--line)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),translate .35s ease,border-color .35s ease}
+.js .rv.in{opacity:1;transform:none}
+.intro>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.intro>*:nth-child(2){animation-delay:.1s}.intro>*:nth-child(3){animation-delay:.2s}.intro>*:nth-child(4){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ap i{transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}.js .ap i{transform:scaleX(0)}.js .aps.in .ap i{transform:scaleX(1)}
+.head h2{position:relative}.head h2::after{content:"";display:block;height:3px;width:56px;background:var(--acc);margin-top:10px;transform-origin:left;transition:transform .8s .2s ease}.js .head.rv h2::after{transform:scaleX(0)}.js .head.rv.in h2::after{transform:scaleX(1)}
+.scrolly{position:relative;height:480vh;border-bottom:1.5px solid var(--rule);background:var(--bp2)}
+#lift{height:620vh}
+#lift-real{padding:0}
+#builds{height:560vh}
+#dawn{height:640vh}
+#boiler{height:820vh;background:var(--bp2)}
+.bins{position:absolute;right:16px;bottom:16px;display:flex;gap:10px;opacity:0;pointer-events:none}
+.bins figure{margin:0;width:min(15vw,170px);border:1.5px solid var(--acc);background:var(--bp2)}
+.bins img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.bins figcaption{font-size:12px;padding:3px 7px;color:var(--line)}
+
+#uv-real{padding:0}
+.rd b.sm{font-size:19px;line-height:1.35}
+.uvin{position:absolute;right:16px;bottom:16px;width:min(28%,210px);margin:0;opacity:0;border:1.5px solid var(--acc);background:var(--bp2);pointer-events:none}
+.uvin img{display:block;width:100%;height:auto}.uvin figcaption{font-size:12px;padding:3px 7px;color:var(--line)}
+#roarstory{background:var(--bp3)}
+.pin{position:sticky;top:56px;height:calc(100vh - 56px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);overflow:hidden}
+.side{padding:clamp(20px,3vw,40px) 0 clamp(20px,3vw,40px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:14px;z-index:1}
+.shead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.shead span{color:var(--acc);font:600 16px "Barlow Condensed",sans-serif}
+.side .pts{color:var(--mute);font-size:15px;padding-left:1.1em}.side .pts li{margin:0 0 2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.steps li{margin:0;padding:7px 12px;border-left:3px solid var(--rule);color:var(--mute);transition:color .3s,background .3s,border-color .3s;display:flex;justify-content:space-between;gap:12px}
+.steps li span{font-size:14px;color:var(--mute)}
+.steps li.done{color:var(--line);border-left-color:rgba(255,122,26,.5)}
+.steps li.on{color:var(--line);border-left-color:var(--acc);background:rgba(255,122,26,.12);font-weight:600}
+.rd{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--rule)}
+.rd div{padding:8px 12px;border:.5px solid var(--rule)}
+.rd span{display:block;color:var(--mute);font-size:13px}
+.rd b{font:700 26px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.rd.one{grid-template-columns:1fr}.rd i{font-style:normal}
+.state{color:var(--mute)}.state b{color:var(--acc)}
+.pbar,.flight{display:none!important}.pbar{height:3px;background:rgba(217,236,255,.2)}.pbar i{display:block;height:100%;width:0;background:var(--acc)}
+.cv{position:relative;min-height:0}
+.cv canvas{touch-action:auto;cursor:default}
+.cv .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.flight{width:100%;max-width:360px;height:auto;overflow:visible}
+.flight text{font:600 12px Barlow,sans-serif;fill:var(--mute)}.flight .hit text{fill:var(--acc)}
+.flight circle{fill:var(--bp2);stroke:var(--mute);stroke-width:2}.flight .hit circle{fill:var(--acc);stroke:var(--acc)}
+.dnow{min-height:4.6em}
+.dv .shot{position:absolute;opacity:0;transition:opacity .6s ease;will-change:transform}
+.dv .shot.on{opacity:1}
+.dv .shot img{display:block;width:100%;height:100%;border:1.5px solid var(--rule)}
+.dv .co{position:absolute;border:2px solid var(--acc);border-radius:4px;opacity:0;transform:scale(1.12);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 2000px rgba(8,38,70,0);pointer-events:none}
+.dv .co.on{opacity:1;transform:none}
+.dv .co span{position:absolute;left:-2px;bottom:100%;margin-bottom:4px;background:var(--acc);color:#1a0d00;font:600 13px/1.2 Barlow,sans-serif;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.dv .co.below span{bottom:auto;top:100%;margin:4px 0 0}
+.dv .co.right span{left:auto;right:-2px}
+.real{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;padding:16px}
+.ctag{position:absolute;left:0;top:0;pointer-events:none;background:rgba(8,38,70,.82);border:1.5px solid var(--acc);color:var(--line);font:600 13px/1.2 Barlow,sans-serif;padding:3px 8px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .25s;z-index:2}
+@media(max-width:860px){.ctag{font-size:11px;padding:2px 6px}}
+.realcap{position:absolute;left:16px;top:16px;background:var(--acc);color:#1a0d00;font-weight:600;padding:4px 10px;border-radius:3px;opacity:0}
+@media(max-width:860px){.rd b.sm{font-size:15px}.uvin{width:34%}.flight{max-width:260px}.dnow{display:none}.pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.side{padding:14px 16px 6px;gap:8px}.side .pts,.state{display:none}.steps li:not(.on){display:none}.steps{min-height:38px}.rd{grid-template-columns:repeat(4,1fr)}.rd.one{grid-template-columns:1fr}.rd b{font-size:20px}.shead h2{font-size:26px}.roarg{grid-template-columns:1fr}.roarph img{max-height:440px}.hero{grid-template-columns:1fr}.stage{min-height:62vh}.job{grid-template-columns:1fr}.contact{grid-template-columns:1fr}.contact .cta{justify-content:flex-start}.sheet{display:none}nav a.o{display:none}}
+/* line the hero and scroll panels up with the content column of the bands */
+@media(min-width:861px){.hero{grid-template-columns:minmax(0,calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px) + clamp(340px,34vw,500px))) minmax(0,1fr)}.intro{padding-right:24px}.intro,.side{padding-left:calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px))}.side{padding-right:12px}.pin{grid-template-columns:minmax(0,calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px) + clamp(300px,29vw,420px))) minmax(0,1fr)}}
+@media(max-width:860px){.bins figure{width:26vw}.bins{right:8px;bottom:8px;gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro>*{animation:none}.js .rv,.js .ap i,.js .head.rv h2::after{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+@media(min-width:861px) and (max-height:940px){.side{gap:10px;padding-top:14px;padding-bottom:14px}.side .pts{display:none}.steps li{padding:5px 12px}.rd div{padding:6px 12px}.rd b{font-size:23px}}
+@media(min-width:861px) and (max-height:780px){.steps li:not(.on){display:none}.side h2{font-size:clamp(26px,3vw,38px)}}
+.side{justify-content:safe center}
+
+@media(max-width:860px){#lift .rd,#boiler .rd{grid-template-columns:1fr 1fr}#lift .rd div,#boiler .rd div{padding:5px 10px}#lift .rd b,#boiler .rd b{font-size:17px}#lift .rd b.sm,#boiler .rd b.sm{font-size:14px}
+#lift .side .pts,#boiler .side .pts{display:block;font-size:13px;line-height:1.35;margin:0}#lift .steps,#boiler .steps{display:none}}
+
+@media(min-width:861px) and (max-height:940px){#lift .side .pts,#boiler .side .pts{display:block;font-size:14px;line-height:1.4}#lift .steps li:not(.on),#boiler .steps li:not(.on){display:none}}
+@media(min-width:861px) and (max-height:700px){#lift .side .pts li:nth-child(n+3),#boiler .side .pts li:nth-child(n+3){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Lincoln Calfo</b><a href="#work">Experience</a><a href="#lift" class="o">Lift plans</a><a href="#roar" class="o">Project ROAR</a><a href="#robots" class="o">Robotics</a><a href="#builds" class="o">Undervolt</a><a href="#dawn" class="o">DAWN</a><a href="#lead">Leadership</a><a href="#skills" class="o">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+ <div class="intro">
+  <p class="kicker">Civil engineering · Lisle, Illinois</p>
+  <h1>Lincoln Calfo</h1>
+  <ul class="pts lede"><li>Heavy-lift planning intern at Stevenson Crane, two summers</li><li>FRC Team 2704 design lead and driver</li><li>Lisle High School, Class of 2027</li></ul>
+  <div class="cta"><a class="btn p" href="#contact">Get in touch</a><a class="btn" href="#roar">See Project ROAR</a></div>
+ </div>
+ <div class="stage" id="stage">
+  <div class="load" id="load"><div><span id="lt">Loading Project ROAR</span><div class="bar"><i id="lb"></i></div></div></div>
+  <div class="sheet" aria-hidden="true"><div>Drawing<b>Project ROAR</b></div><div>Units<b>mm</b></div><div>Envelope<b id="env">–</b></div><div>Drawn by<b>L. Calfo</b></div></div>
+  <div class="tools"><button class="btn" id="exbtn">Explode</button><button class="btn" id="mode" aria-pressed="false">Blueprint view</button><button class="btn" id="replay">Replay drawing</button></div>
+  <div class="tag" id="tag"><b id="tn"></b><small id="ts"></small></div>
+ </div>
+</header>
+
+<div class="figs" id="figs"></div>
+
+<section class="band" id="work"><div class="wrap">
+ <div class="head"><h2>Experience</h2><span>Two summers in the field</span><ul class="pts"><li>Lift plans, rigging design and site logistics</li><li>Heavy-lift projects across Illinois, Wisconsin and Indiana</li></ul></div>
+ <div class="job">
+  <div class="meta"><b>Civil Engineering Intern</b>Stevenson Crane, Engineering<br>South Holland, Illinois<br>Summers 2025 and 2026, 40 hours a week</div>
+  <ul id="duties"></ul>
+ </div>
+ <div class="gal" role="region" aria-label="Jobsite photos"><div class="row" tabindex="0"><figure><img src="img/crane-luffer.jpg" width="1400" height="1050" alt="Luffing jib mobile crane: Lift beside an industrial building" loading="lazy"><figcaption><b>Luffing jib mobile crane</b><span>Lift beside an industrial building</span></figcaption></figure><figure><img src="img/crane-luffer-2.jpg" width="1050" height="1400" alt="Crane assembly: Mobile crane rigged on site with support trucks" loading="lazy"><figcaption><b>Crane assembly</b><span>Mobile crane rigged on site with support trucks</span></figcaption></figure><figure><img src="img/crane-superlift.jpg" width="1050" height="1400" alt="Long boom setup: Mobile crane rigged for a heavy pick" loading="lazy"><figcaption><b>Long boom setup</b><span>Mobile crane rigged for a heavy pick</span></figcaption></figure><figure><img src="img/set-1.jpg" width="1050" height="1400" alt="Equipment set: Enclosure picked off a trailer with a spreader bar" loading="lazy"><figcaption><b>Equipment set</b><span>Enclosure picked off a trailer with a spreader bar</span></figcaption></figure><figure><img src="img/set-2.jpg" width="1050" height="1400" alt="Lowering into place: Tagline crew guiding the load" loading="lazy"><figcaption><b>Lowering into place</b><span>Tagline crew guiding the load</span></figcaption></figure><figure><img src="img/set-3.jpg" width="1050" height="1400" alt="Rigged to pick: Generator enclosure on its transporter, pad in front" loading="lazy"><figcaption><b>Rigged to pick</b><span>Generator enclosure on its transporter, pad in front</span></figcaption></figure><figure><img src="img/gantry-1.jpg" width="1050" height="1400" alt="Hydraulic gantry: Enclosure lifted off a self-propelled modular transporter" loading="lazy"><figcaption><b>Hydraulic gantry</b><span>Enclosure lifted off a self-propelled modular transporter</span></figcaption></figure><figure><img src="img/gantry-2.jpg" width="1050" height="1400" alt="Gantry move: Gantry and transporter positioning the load" loading="lazy"><figcaption><b>Gantry move</b><span>Gantry and transporter positioning the load</span></figcaption></figure></div><div class="gnav"><button class="btn" data-dir="-1" aria-label="Previous photo">Prev</button><button class="btn" data-dir="1" aria-label="Next photo">Next</button></div></div>
+</div></section>
+
+<section class="scrolly" id="lift" aria-label="Generator pick at a data center: rigging design and lift plan">
+ <div class="pin">
+  <div class="side">
+   <div class="shead"><h2>Data center generator pick</h2><span>Rigging design and lift plan</span></div>
+   <ul class="pts"><li>Designed the rigging and wrote the lift plan to set a 132,089 lb generator at a data center</li><li>The pick runs at 74.5% of the load chart of a Liebherr LTM 1650-8.1, a 700 t class all-terrain crane</li><li>Crane configuration and load chart checks in LICCON; plan drawings in AutoCAD</li><li>Rigging: a spreader bar over two lifting beams, slung to the base of the enclosure</li></ul>
+   <ol class="steps" id="lsteps"><li>Outriggers on mats and steel plates</li><li>341,700 lb counterweight</li><li>Boom up</li><li>111 ft of main boom</li><li>Swing over the load</li><li>Rigging: spreader bar and beams</li><li>Lift at 74.5% of chart</li><li>The real pick</li></ol>
+   <div class="rd"><div><span>Role</span><b class="sm">Rigging design, lift plan</b></div><div><span>Load</span><b>132,089 lb</b></div><div><span>Chart capacity used</span><b>74.5%</b></div><div><span>Software</span><b class="sm">LICCON, AutoCAD</b></div></div>
+   <div class="pbar"><i id="lbar"></i></div>
+  </div>
+  <div class="cv" id="liftc"><img class="real" id="lift-real" src="img/set-3.jpg" alt="The real pick: generator enclosure rigged on its transporter, with the Stevenson LTM 1650 on main boom" loading="lazy"><div class="realcap" id="lift-cap">The real pick</div></div>
+ </div>
+</section>
+
+<section class="scrolly" id="boiler" aria-label="A boiler lift between buildings, from the site plan to the crane over the roof">
+ <div class="pin">
+  <div class="side">
+   <div class="shead"><h2>Boiler pick in close quarters</h2><span>Lift plan at an industrial facility</span></div>
+   <ul class="pts"><li>Planned this boiler pick at an industrial facility</li><li>The crane sets up in a 58'-8" gap between buildings, with only 5'-4" between its tail swing and the wall</li><li>The boom reaches over a 35 ft roof to set the boiler, so placement had to be precise</li><li>The tight fit took close coordination on crane placement, setup and the swing</li></ul>
+   <ol class="steps" id="bsteps"><li>Site plan</li><li>Buildings, 35 ft tall</li><li>Crane into the gap, no ballast</li><li>Outriggers in tight</li><li>Counterweight off the flatbeds</li><li>Boom up, swing over the roof</li><li>Hook over the boiler</li><li>The lift plan</li></ol>
+   <div class="rd"><div><span>Role</span><b class="sm">Lift plan</b></div><div><span>Site</span><b class="sm">Industrial facility</b></div><div><span>Tail swing to wall</span><b>5'-4"</b></div><div><span>Software</span><b class="sm">LICCON, AutoCAD</b></div></div>
+   <div class="pbar"><i id="bbar"></i></div>
+  </div>
+  <div class="cv" id="boilc"><img class="real plan" id="b-real" src="img/boiler-plan.jpg" alt="Lift plan for the boiler pick, plan view: crane between buildings with the 80 ft radius circle" loading="lazy"><div class="realcap" id="b-cap">The lift plan</div>
+   <div class="bins" id="b-ins"><figure><img src="img/boiler-3d.jpg" alt="Lift plan 3D view: boom reaching over the roof with the hook down" loading="lazy"><figcaption>3D view</figcaption></figure><figure><img src="img/boiler-side.jpg" alt="Lift plan side view: boom angle against the buildings" loading="lazy"><figcaption>Side view</figcaption></figure></div></div>
+ </div>
+</section>
+
+<section class="band alt" id="roar"><div class="wrap">
+ <div class="head"><h2>Project ROAR</h2><span>Featured CAD project</span><ul class="pts"><li>Outreach robot designed in Onshape</li><li>1,583 parts in the assembly, across five subsystems</li><li>Built in the shop: the photo is the real robot</li></ul></div>
+ <div class="roarg">
+  <figure class="roarph"><img src="img/roar-built.jpg" width="1050" height="1400" alt="Project ROAR built: the outreach robot in the shop, three-roller intake out front" loading="lazy"><figcaption><b>ROAR, built</b><span>Three-roller intake out front</span></figcaption></figure>
+  <div class="roart"><div><h3>Subsystems</h3><div class="chips" id="subs" style="margin-top:14px"><span>Shooter</span><span>Centering mechanism</span><span>Indexer</span><span>Intake</span><span>Drivetrain</span></div></div>
+</div>
+ </div>
+</div></section>
+
+<section class="scrolly" id="roarstory" aria-label="Project ROAR assembled one subsystem at a time">
+ <div class="pin">
+  <div class="side">
+   <div class="shead"><h2>ROAR, assembled</h2><span>The CAD, by subsystem</span></div>
+   <ul class="pts"><li>Every part shown is from the Onshape assembly</li><li>Subsystem names and part counts come straight from the CAD</li></ul>
+   <ol class="steps" id="rsteps"></ol>
+   <div class="rd"><div><span>Now placing</span><b class="sm" id="rs-s">Drivetrain</b></div><div><span>Parts placed</span><b><i id="rs-n">0</i> of <i id="rs-tot">1,583</i></b></div></div>
+   <div class="pbar"><i id="rsbar"></i></div>
+  </div>
+  <div class="cv" id="rsc"><div class="ld" id="rs-load">Loading the model</div><img class="real" id="rs-real" src="img/roar-built.jpg" alt="The real Project ROAR robot in the shop" loading="lazy"><div class="realcap" id="rs-cap">The real ROAR</div></div>
+ </div>
+</section>
+
+<section class="band" id="robots"><div class="wrap">
+ <div class="head"><h2>FRC Team 2704</h2><span>Design lead · Driver 2</span><ul class="pts"><li>CAD of a major mechanism on the 2026 robot</li><li>Design lead and Driver 2</li><li>Competed at the 2026 World Championship</li><li>2026 IMPACT award; mentored 10+ members</li></ul></div>
+ <div class="gal" role="region" aria-label="Robotics photos and video"><div class="row" tabindex="0">
+  <figure><video src="img/frc-drive.mp4" poster="img/frc-drive-poster.jpg" width="540" height="960" muted loop playsinline preload="metadata" aria-label="The 2704 robot driving into a pile of balls and pulling them in with its intake"></video><figcaption><b>Intake test</b><span>Driving into a pile of game pieces</span><button class="btn" id="vplay" style="min-height:34px;margin-top:8px">Play</button></figcaption></figure>
+  <figure><img src="img/frc-robot.jpg" width="1400" height="694" alt="The 2704 robot: Intake out front, hopper full of game pieces" loading="lazy"><figcaption><b>The 2704 robot</b><span>Intake out front, hopper full of game pieces</span></figcaption></figure><figure><img src="img/frc-field.jpg" width="1050" height="1400" alt="On the field: Lined up at competition" loading="lazy"><figcaption><b>On the field</b><span>Lined up at competition</span></figcaption></figure><figure><img src="img/frc-cad.jpg" width="768" height="514" alt="CAD side view: Robot assembly in Onshape" loading="lazy"><figcaption><b>CAD side view</b><span>Robot assembly in Onshape</span></figcaption></figure><figure><img src="img/frc-intake.jpg" width="1050" height="1400" alt="Intake prototype: Early roller test on the bench" loading="lazy"><figcaption><b>Intake prototype</b><span>Early roller test on the bench</span></figcaption></figure>
+ </div><div class="gnav"><button class="btn" data-dir="-1" aria-label="Previous photo">Prev</button><button class="btn" data-dir="1" aria-label="Next photo">Next</button></div></div>
+</div></section>
+
+<section class="scrolly" id="builds" aria-label="Undervolt, a 3 lb combat robot, built up part by part">
+ <div class="pin">
+  <div class="side">
+   <div class="shead"><h2>Undervolt: 3 lb battlebot</h2><span>Beetleweight combat robot</span></div>
+   <ul class="pts"><li>Beetleweight (3 lb) class, fought on BrettZone as Undervolt and Undervolt X</li><li>4 versions designed; the CAD assembly has 150+ parts</li><li>Parts designed for 3D printing and CNC machining</li><li>Modular base at about half the weight limit, so weapons swap</li></ul>
+   <ol class="steps" id="uvsteps"><li>Carbon bottom plate</li><li>Printed frame</li><li>Drive pods: gearmotors and foam wheels</li><li>Battery</li><li>Lifter servo</li><li>Carbon top plate</li><li>Lift arm and forks</li><li>The real robot</li></ol>
+   <div class="rd"><div><span>Step</span><b class="sm" id="uv-p">Carbon bottom plate</b></div><div><span>Config</span><b class="sm">Servo lifter</b></div><div><span>Parts placed</span><b id="uv-b">0 of 155</b></div><div><span>CAD file</span><b class="sm">UVR 2.5 Lift</b></div></div>
+   <div class="pbar"><i id="uvbar"></i></div>
+  </div>
+  <div class="cv" id="uvc"><img class="real" id="uv-real" src="img/combat-1.jpg" alt="Both Undervolt battlebot configs on the bench: the vertical spinner on the left and the lifter with printed comb forks on the right" loading="lazy"><div class="realcap" id="uv-cap">Undervolt battlebots: vertical spinner (left), lifter (right)</div><figure class="uvin" id="uv-inset"><img src="img/uv-servo.jpg" alt="The lifter module in CAD: printed servo mount, servo and lift arm with steel tips" loading="lazy"><figcaption>The lifter module in CAD</figcaption></figure></div></div>
+ </div>
+</section>
+
+<section class="band alt" id="uvgal"><div class="wrap">
+ <div class="head"><h2>Undervolt, in CAD and in the pit</h2><span>Two configs on one base</span><ul class="pts"><li>Vertical spinner with printed forks, and a servo lifter</li><li>Drive pods, lifter and plates designed in CAD first</li></ul></div>
+ <div class="gal" role="region" aria-label="Undervolt photos and CAD"><div class="row" tabindex="0"><figure><img src="img/uv-top.jpg" width="1050" height="1400" alt="Undervolt from above: carbon top plate with the slot for the weapon, orange hub motor and steel bar" loading="lazy"><figcaption><b>From above</b><span>Carbon lid slotted for the weapon</span></figcaption></figure><figure><img src="img/uv-left.jpg" width="1050" height="1400" alt="Undervolt from the left: black upright with the motor leads routed back to the plate" loading="lazy"><figcaption><b>Left side</b><span>Motor leads routed back under the lid</span></figcaption></figure><figure><img src="img/uv-lifter.jpg" width="1400" height="1054" alt="Undervolt in its lifter config: orange printed frame with a green servo arm" loading="lazy"><figcaption><b>Lifter config</b><span>Servo arm and forks on the same base</span></figcaption></figure><figure><img src="img/uv-servo.jpg" width="1074" height="750" alt="CAD of the servo lifter subassembly" loading="lazy"><figcaption><b>Servo lifter subassembly</b><span>CAD</span></figcaption></figure><figure><img src="img/uv-drawings.jpg" width="973" height="490" alt="Drawings of the lifter: top, side and front views with dimensions" loading="lazy"><figcaption><b>Lifter drawings</b><span>Top, side and front views</span></figcaption></figure><figure><img src="img/uv-drivepod.jpg" width="791" height="566" alt="CAD of a drive pod: two wheels on one printed pod" loading="lazy"><figcaption><b>Drivepod subassembly</b><span>CAD</span></figcaption></figure><figure><img src="img/uv-cad-plate.jpg" width="652" height="672" alt="CAD top view of the base with a front plate" loading="lazy"><figcaption><b>Plate config</b><span>CAD top view</span></figcaption></figure><figure><img src="img/uv-cad-forks.jpg" width="526" height="541" alt="CAD top view of the base with the fork config" loading="lazy"><figcaption><b>Fork config</b><span>CAD top view</span></figcaption></figure></div><div class="gnav"><button class="btn" data-dir="-1" aria-label="Previous photo">Prev</button><button class="btn" data-dir="1" aria-label="Next photo">Next</button></div></div>
+</div></section>
+
+<section class="scrolly" id="dawn" aria-label="DAWN model rocket flight computer, from through-hole to surface-mount boards">
+ <div class="pin">
+  <div class="side">
+   <div class="shead"><h2>DAWN</h2><span>Model rocket flight computer</span></div>
+   <ul class="pts"><li>Tracking, telemetry and staging for model rockets</li><li>Three boards, from through-hole breakouts to custom surface mount</li></ul>
+   <svg class="flight" viewBox="0 0 320 96" aria-hidden="true">
+    <path id="fpath" d="M14 86 C 90 84, 170 70, 230 34 S 300 6, 308 8" fill="none" stroke="rgba(217,236,255,.35)" stroke-width="2" stroke-dasharray="4 5"/>
+    <path id="fdone" d="M14 86 C 90 84, 170 70, 230 34 S 300 6, 308 8" fill="none" stroke="#ff7a1a" stroke-width="2.5"/>
+    <g id="fmk"></g>
+    <g id="rocket"><path d="M-9 -3 L5 -3 L10 0 L5 3 L-9 3 Z" fill="#e4f1ff"/><path d="M-9 -3 L-12 -6 L-12 6 L-9 3 Z" fill="#ff7a1a"/></g>
+   </svg>
+   <ol class="steps" id="dsteps"><li><b>R1 · Through-hole carrier</b></li><li><b>R2 · More sensors</b></li><li><b>R3 · Custom surface mount</b></li></ol>
+   <ul class="pts dnow" id="dnow"></ul>
+   <div class="pbar"><i id="dbar"></i></div>
+  </div>
+  <div class="cv" id="dcv"><div class="ld" id="d-load">Loading the boards</div><img class="real" src="img/dawn-r1.jpg" alt="DAWN R1: GPS and Feather breakouts on headers, with a linear regulator and capacitors" loading="lazy"><img class="real" src="img/dawn-r2.jpg" alt="DAWN R2: Teensy, LoRa radio with SMA antenna, GPS, barometer and IMU breakouts, with an XT60 battery lead" loading="lazy"><img class="real" src="img/dawn-r3.jpg" alt="DAWN R3: bare custom surface-mount board with arm and four pyro channel terminals" loading="lazy"><div class="realcap" id="d-cap">The real board</div></div>
+ </div>
+</section>
+
+<section class="band" id="lead"><div class="wrap">
+ <div class="head"><h2>Leadership and teams</h2><span>2023 to 2026</span></div>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+ <div class="two">
+  <div><h2>Skills</h2><div class="chips" id="chips" style="margin-top:22px"></div></div>
+  <div><h2>Education</h2>
+   <p style="margin-top:18px"><b>Lisle High School</b>, Lisle, Illinois · Class of 2027</p>
+   <p style="color:var(--mute)">GPA 4.33 · ACT 34 · Expected major: Civil Engineering</p>
+   <div class="aps" id="aps"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+ <div><h2>Looking for a summer 2027 internship</h2><ul class="pts" style="margin-top:14px"><li>Civil engineering or construction management</li><li>Chicago area</li><li>Late May through mid-August 2027</li></ul></div>
+ <div class="cta"><a class="btn p" href="mailto:lgcalfo@gmail.com">lgcalfo@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/lincoln-calfo/">LinkedIn</a></div>
+</div></section>
+<footer><div class="wrap">Lincoln Calfo · Lisle, Illinois · lgcalfo@gmail.com</div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const figs=[['100+','lift plans engineered','a'],['770-ton','crane, PE-stamped lift plans'],['30+','jobsites planned'],['4.33','GPA'],['34','ACT']];
+$('figs').innerHTML=figs.map(f=>`<div><b class="${f[2]||''}">${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const duties=['Engineered 100+ lift plans and 30+ custom rigging designs for jobsites across Illinois, Wisconsin and Indiana.','Delivered PE-stamped lift plans for a 770-ton crane, running crane capacity and rigging calculations.','Planned site logistics and crane placement for 30+ jobsites, and built CAD models of lifts and site layouts.','Worked directly with client project teams at Microsoft, AWS and AT&amp;T.','Assisted with ground-penetrating radar scans to locate underground utilities before setup.','Trained new engineers on company systems.'];
+$('duties').innerHTML=duties.map(d=>`<li>${d}</li>`).join('');
+const cards=[
+ ['FIRST Robotics','Design Lead and Driver 2','2025 to 2026',['Led CAD design and assembly of a major mechanism on the 2026 robot.','Team qualified for the 2026 World Championships and won the 2026 IMPACT Award, the highest award in FIRST.','Mentored 10+ students in CAD, 3D printing and CNC manufacturing.','Spoke to 300+ industry professionals at Chicagoland trade shows, SMTA and Rockwell Automation.']],
+ ['Science Olympiad','Team Captain','2023 to 2026',['Led the team in engineering and build events: Electric Vehicle, Helicopter and Engineering CAD.','20+ individual medals; state finals 3 years running, medaling 4 times at state.','2025 State Champions (team).']],
+ ['Youth and Government','Vice President','2024 to 2026',['Led 2 bill groups in the Illinois House and Senate on AI in education and healthcare.','Qualified for the Conference on National Affairs, top 2% of the state program.','Served on the State Steering Committee for a 2,000+ person state assembly.']],
+ ['Scholastic Bowl','Varsity, JV Captain 2023','2023 to 2026',['2nd at Masonic State Finals; 2x Regional and 2x Conference Champions.','Varsity starter since freshman year, specializing in engineering and science.']],
+ ['Math Team','Competitor and Captain','2023 to 2026',['Qualified for state finals all 4 years; 10th place at state in 2023.','3x Conference Champions (team).']],
+ ['Cross Country','Team Captain','2024 to 2026',['Led workouts and coached younger runners.','Grew the team from 10 to 25+ runners in two years.']]];
+$('cards').innerHTML=cards.map(c=>`<div class="card"><h3>${c[0]}</h3><div class="when"><span class="role">${c[1]}</span> · ${c[2]}</div><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const chips=[['Lift planning and rigging',1],['CAD, 3+ years',1],['SolidWorks',1],['AutoCAD',1],['Autodesk Inventor',1],['Revit'],['Onshape'],['3D printing, 6+ years',1],['CNC manufacturing'],['Mechanical design'],['Electrical and PCB design'],['Data analysis'],['Leadership']];
+$('chips').innerHTML=chips.map(c=>`<span class="${c[1]?'k':''}">${c[0]}</span>`).join('');
+const aps=[['Human Geography',5],['Government',5],['Language',5],['Biology',5],['US History',4],['Statistics',4]];
+$('aps').innerHTML='<p style="color:var(--mute);font-size:15px">AP exam scores</p>'+aps.map(a=>`<div class="ap"><span>AP ${a[0]}</span><i class="${a[1]==5?'f':''}" style="width:${a[1]*20}%"></i><b>${a[1]}</b></div>`).join('');
+}
+</script>
+<script type="module" src="hero.js"></script>
+<script type="module" src="lift3.js"></script>
+<script type="module" src="story.js"></script>
+<script type="module" src="uv3.js"></script>
+<script type="module" src="boiler.js"></script>
+<script type="module" src="dawn.js"></script>
+<script>
+document.querySelectorAll('.gal').forEach(g=>{const r=g.querySelector('.row');g.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{r.scrollBy({left:+b.dataset.dir*r.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*r.clientWidth*.8})}})});
+{const v=document.querySelector('#robots video'),b=document.getElementById('vplay');if(v&&b){const set=()=>b.textContent=v.paused?'Play':'Pause';b.onclick=()=>{v.paused?v.play():v.pause()};v.onplay=v.onpause=set;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.5}).observe(v)}}}
+
+(()=>{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red||!('IntersectionObserver'in window))return;
+document.documentElement.classList.add('js');
+const sel='.head,.job,.job li,.card,.gal figure,.figs>div,.chips span,.roarph,.roart>div,.two>div,.contact>div,#aps';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+const tag=()=>document.querySelectorAll(sel).forEach(el=>{if(el.classList.contains('rv')||el.id==='aps'&&el.classList.contains('aps-t'))return;
+ if(el.id==='aps'){el.classList.add('aps-t');io.observe(el);return}
+ const sib=[...el.parentElement.children].filter(x=>x.matches(sel));el.classList.add('rv');const d=Math.min(sib.indexOf(el),8)*70;el.style.transitionDelay=d+'ms,'+d+'ms,0ms,0ms';io.observe(el)});
+tag();setTimeout(tag,1500);setTimeout(tag,5000);
+// count-up figures
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,t=b.textContent,m=t.match(/^([\d.]+)(.*)$/);if(!m)return;
+ const end=parseFloat(m[1]),dec=(m[1].split('.')[1]||'').length,suf=m[2],t0=performance.now(),D=1400;
+ const step=n=>{const k=Math.min(1,(n-t0)/D),v=end*(1-Math.pow(1-k,3));b.textContent=v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(step);else b.textContent=t};requestAnimationFrame(step)}),{threshold:.6});
+const cnt=()=>document.querySelectorAll('.figs b:not([data-c])').forEach(b=>{b.dataset.c=1;cio.observe(b)});cnt();setTimeout(cnt,1500);setTimeout(cnt,5000);
+// active nav
+const links=[...document.querySelectorAll('nav a')];const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(x=>nio.observe(x));
+})();
+
+
+</script>
+</body>
+</html>
